@@ -1,5 +1,5 @@
-// build 2026-12-28 · RAKFIT 1.0.26 (락핏) — 식단(칼로리·단백질) 기록 · 내장 음식 DB 286종 · 사진·AI 분석(질문 복사·개인 Gemini 키) · 오늘 운동 보정 · 단백질 합산
-const CACHE_NAME = 'rakfit-v1.0.26';
+// build 2026-12-28 · RAKFIT 1.0.27 (락핏) — Day 칩 추천 요일 동적 재계산(리시퀀싱) · 요일 리듬 훈련 슬롯 · 자리 없음 (–) · 기본 리듬 · 자정 재렌더
+const CACHE_NAME = 'rakfit-v1.0.27';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
 
 self.addEventListener('install', e => {
