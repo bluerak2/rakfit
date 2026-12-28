@@ -1,6 +1,6 @@
-// build 2026-12-28 · RAKFIT 1.0.29 (락핏) — 사진 자동 분석(Gemini) 타임아웃 핫픽스: gemini-3.5-flash-lite 기본 → 3.6-flash → 3.8-flash 다중 폴백 · api-keys 링크
-const CACHE_NAME = 'rakfit-v1.0.29';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
+// build 2026-12-28 · RAKFIT 1.0.30 (락핏) — 「트랙 보드」 전면 리디자인 · Wanted Sans Variable + Barlow Condensed 로컬 폰트 번들(사전 캐시) · 달력·빨간 배지 대비 AA 수정
+const CACHE_NAME = 'rakfit-v1.0.30';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png', './fonts/WantedSansVariable.woff2', './fonts/BarlowCondensed-600.woff2', './fonts/BarlowCondensed-700.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
