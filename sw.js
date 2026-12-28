@@ -1,5 +1,5 @@
-// build 2026-12-28 · RAKFIT 1.0.28 (락핏) — 식단 사진 촬영·첨부 2열 버튼 · 사진 디코드 파이프라인 재작성(createImageBitmap/blob) · 진단 문구
-const CACHE_NAME = 'rakfit-v1.0.28';
+// build 2026-12-28 · RAKFIT 1.0.29 (락핏) — 사진 자동 분석(Gemini) 타임아웃 핫픽스: gemini-3.5-flash-lite 기본 → 3.6-flash → 3.8-flash 다중 폴백 · api-keys 링크
+const CACHE_NAME = 'rakfit-v1.0.29';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
 
 self.addEventListener('install', e => {
