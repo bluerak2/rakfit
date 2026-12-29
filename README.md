@@ -1,6 +1,6 @@
-# 락핏(RAKFIT) 1.0.31 — 웹(PWA)
+# 락핏(RAKFIT) 1.0.32 — 웹(PWA)
 
-**락핏(RAKFIT)** 공식 웹 앱입니다. 1.0.31 은 **최근 7일 평균 섭취 열량 · 일별 칼로리(누락일 제외)** 업데이트입니다. 1.0.30 의 「트랙 보드」 디자인과 기능·데이터·저장 키는 그대로이고, 기록·루틴·설정은 그대로 이어집니다.
+**락핏(RAKFIT)** 공식 웹 앱입니다. 1.0.32 는 **갤럭시 제스처 내비게이션 바 대응(Android 네이티브 인셋) · 근육 회복 칩 폰트/여백** 업데이트입니다. 1.0.31 의 기능·데이터·저장 키는 그대로이고, 하단 탭은 기존 풀폭 고정 바를 유지합니다(사용자·클로드 비교 판정).
 
 - 웹 앱: https://bluerak2.github.io/rakfit/
 - 개인정보처리방침: https://bluerak2.github.io/rakfit/privacy.html
@@ -13,38 +13,28 @@
 - 저장 키(`setarc_` 접두사 · `rakfit.apply/v1` · `setarc_gemini_key_v1`)와 `applicationId app.setarc.workout` 은 바뀌지 않았습니다.
 - 사진은 저장하지 않습니다(미리보기와 AI 분석 전송용으로만 메모리에 둡니다).
 
-## RAKFIT 1.0.31 변경 — 최근 7일 평균 섭취 열량 · 일별 칼로리 (누락일 제외)
+## RAKFIT 1.0.32 변경 — 갤럭시 제스처 바 대응 · 근육 회복 칩
 
-### 1) 계산
-- 기간: **오늘 포함 최근 7일**(오늘−6일 ~ 오늘). 각 날의 식단 총 kcal 은 기존 '최근 7일 막대'와 같은 소스(`getDayMealTotals` → `getMealLast7Days`).
-- **입력이 아예 누락된 날(식단 기록 0건이거나 합계 kcal ≤ 0인 날)은 평균 분모에서 완전히 제외**.
-  - 예: 7일 중 4일만 기록하고 합계 7,200 kcal → 평균 `1,800 kcal`, `기록 4일`.
-  - 7일 모두 기록 없음 → `—` / `기록 없음` (0 나누기 없음, NaN 금지).
-- 평균은 기록한 날만으로 계산한 반올림 정수 kcal · 평균 단백질도 같은 기준.
+### 1) Android 앱 — 제스처 내비게이션 바 인셋 전달 (웹/PWA는 `env()` 그대로)
+- 안드로이드 앱은 제스처 내비게이션 바가 투명할 때 WebView 가 내비 바 뒤까지 그려지는데, Capacitor 6 WebView 의 `env(safe-area-inset-bottom)` 은 0으로 옵니다.
+- `MainActivity.getCoveredNavBottomDp()` 가 **실제로 가려지는 하단 높이**(제스처 내비 바 인셋 ∩ WebView 겹침, dp)를 재어 `--native-safe-bottom`(px)으로 웹에 전달합니다.
+  - API 30+ `WindowInsets.Type.navigationBars().bottom` · API 23~29 `getSystemWindowInsetBottom()` · API 23 미만 0 · 화면 하단은 API 30+ `getCurrentWindowMetrics()`, 그 아래 `getRealMetrics()` · 3버튼 내비(WebView 가 내비 바 위에서 끝남)는 겹침 0 → 0 · 상한 60dp.
+  - 전달 경로: `SetarcTheme.set()` 응답의 `insetBottom` + WebView 레이아웃 변경/윈도우 인셋 변경/`onResume` 마다 `evaluateJavascript` 푸시.
+- CSS: `:root { --native-safe-bottom: 0px; --safe-bottom: env(safe-area-inset-bottom, 0px); }` + `@supports (bottom: max(1px, 2px)) { :root { --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--native-safe-bottom)); } }`
+- **하단 탭은 기존 풀폭 고정 바 유지.** 바 높이 `calc(72px + var(--safe-bottom))`·`padding-bottom: var(--safe-bottom)` 이라 인셋이 들어오면 아이콘·라벨이 제스처 알약 위로 올라가고, 알약 뒤는 바의 단색 배경이 됩니다. 본문 `padding-bottom: calc(126px + var(--safe-bottom))`, 세션 액션 바·휴식 타이머 `bottom: calc(84px + var(--safe-bottom))`, AI 기간 선택 바·바텀시트도 `--safe-bottom` 을 그대로 따릅니다.
 
-### 2) 오늘 탭 '먹은 음식' 카드
-- 한 줄 보조 줄 추가: `최근 7일 평균 1,640 kcal · 기록 4일 (오늘 포함)` — 오늘이 평균에 들어가면 `(오늘 포함)`, 오늘을 기록하지 않았으면 표시 없음, 기록이 없으면 `최근 7일 기록 없음`.
-- 393px · 320px 모두 잘림·줄바꿈·가로 넘침 없음.
+### 2) 기록 → 근육 회복 14개 칩 — 폰트 한 단계 축소 + 여백 확대
+- 5열(3줄) → **4열(4줄)**. 근육명 `12px → 11.5px`(320px 이하 `11px`) · 회복률 `12px → 10.5px`(tabular-nums) · 칩 높이 `32px → 42px`(320px 이하 `44px`) · 패딩 `5px 2px` · 줄간격 2px · 그리드 gap 5px.
+- 393px·320px·라이트/다크 6색 테마 공통. 가장 긴 `척추기립근` 도 좌우 여유 확보 · 말줄임/줄바꿈 0. (타입 스케일 최소 12px 의 의도적 예외 — 이 칩 규칙에만.)
 
-### 3) '오늘 먹은 음식' 바텀시트 — 최근 7일 칼로리 섹션
-- 기존의 접힌 `최근 7일 섭취` 를 **항상 보이는 `최근 7일 칼로리` 섹션**으로 바꿈.
-- 헤더: `기록 4일 · 미기록 3일 제외` · 요약: `평균 섭취 1,640 kcal` + `오늘 포함` / `오늘 미기록` 배지 + `기록한 날 평균 · 평균 단백질 78g`.
-- 7일 막대: 각 칸에 **kcal 숫자**(미기록은 `—` · 흐린 막대) · 막대 · **날짜(월/일, 오늘은 `오늘`)**. 오늘 칸은 강조색 테두리.
-- 숫자는 Barlow Condensed(tabular-nums), 본문은 Wanted Sans — 1.0.30 「트랙 보드」 토큰·6색 테마·라이트/다크 WCAG AA 대비 유지.
-
-### 4) '한 줄 식단' 기능 제거 (2026-12-29 사용자 요청)
-- `오늘` 탭 식사 보드 맨 아래의 `한 줄 식단 오전 25 · 후 28 · 점심 39 · 저녁 34 ›` 줄과 `한 줄 식단` 시트(끼니별 단백질 배분·내 식단·+ 기록)를 통째로 없앴습니다. 관련 함수·상수·CSS·`mealSplit` 기본값/마이그레이션도 정리했습니다.
-- **유지**: 단백질 카드의 `+ 추가`(직접 추가, `proteinItems`) · `getDayProtein()` 합산(식사 기록 + 직접 추가) · `먹은 음식` 칼로리·단백질 계산 · 물·체성분·권장 kcal.
-- **데이터 호환**: 예전 `한 줄 식단 · 아침` 같은 `proteinItems` 기록은 그대로 남아 단백질 합계에 포함되고 단백질 시트의 `오늘 먹은 내역`에 표시됩니다. 옛 백업의 `prefs.mealSplit`·`mealSplitChosen` 같은 키가 있어도 정상 로드됩니다.
-
-### 5) 보존 확인
-- `localStorage` 접두사 `setarc_`, `rakfit.apply/v1`(구 `setarc.apply/v1` 호환), `localStorage['setarc_gemini_key_v1']` 로컬 전용, `applicationId app.setarc.workout`, `versionCode 598`, 서명 키 동일.
-- 1.0.30 「트랙 보드」 리디자인 · 1.0.29 Gemini 3단 폴백 · 1.0.28 사진 촬영 · 1.0.26 식단 286종 그대로.
+### 3) 보존 확인
+- `localStorage` 접두사 `setarc_`, `rakfit.apply/v1`, `localStorage['setarc_gemini_key_v1']` 로컬 전용, `applicationId app.setarc.workout`, `versionCode 599`, 서명 키 동일.
+- 1.0.31 최근 7일 평균 섭취 열량 · 한 줄 식단 제거 · 1.0.30 「트랙 보드」 리디자인 그대로.
 
 ## 구성
-- `index.html` — 락핏(RAKFIT) 1.0.31 (단일 파일 PWA)
-- `manifest.json` — name/short_name 락핏, version 1.0.31
-- `sw.js` — 캐시 `rakfit-v1.0.31` (폰트 3종 사전 캐시 포함)
+- `index.html` — 락핏(RAKFIT) 1.0.32 (단일 파일 PWA)
+- `manifest.json` — name/short_name 락핏, version 1.0.32
+- `sw.js` — 캐시 `rakfit-v1.0.32` (폰트 3종 사전 캐시 포함)
 - `fonts/` — Wanted Sans Variable · Barlow Condensed 600·700 woff2 + OFL 고지
 - `privacy.html` · `terms.html` — 개인정보처리방침·이용약관
 - 아이콘 PNG
