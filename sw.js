@@ -1,5 +1,5 @@
-// build 2026-12-29 · RAKFIT 1.0.32 (락핏) — 갤럭시 제스처 바 대응(네이티브 인셋) · 근육 회복 칩 폰트/여백
-const CACHE_NAME = 'rakfit-v1.0.32';
+// build 2026-12-29 · RAKFIT 1.0.33 (락핏) — 오늘 탭 「이번 주」 7일 도트·날짜 가독성 개편(풀폭 7칸 · 요일 · 16×24 막대)
+const CACHE_NAME = 'rakfit-v1.0.33';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png', './fonts/WantedSansVariable.woff2', './fonts/BarlowCondensed-600.woff2', './fonts/BarlowCondensed-700.woff2'];
 
 self.addEventListener('install', e => {
