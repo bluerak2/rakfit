@@ -1,5 +1,5 @@
-// build 2026-12-28 · RAKFIT 1.0.30 (락핏) — 「트랙 보드」 전면 리디자인 · Wanted Sans Variable + Barlow Condensed 로컬 폰트 번들(사전 캐시) · 달력·빨간 배지 대비 AA 수정
-const CACHE_NAME = 'rakfit-v1.0.30';
+// build 2026-12-29 · RAKFIT 1.0.31 (락핏) — 최근 7일 평균 섭취 열량·일별 칼로리(누락일 제외)
+const CACHE_NAME = 'rakfit-v1.0.31';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png', './fonts/WantedSansVariable.woff2', './fonts/BarlowCondensed-600.woff2', './fonts/BarlowCondensed-700.woff2'];
 
 self.addEventListener('install', e => {
