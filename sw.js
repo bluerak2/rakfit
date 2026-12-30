@@ -1,5 +1,5 @@
-// build 2026-12-30 · RAKFIT 1.0.39 (락핏) — 오늘 탭 B안 2열 타일 허브 · 완료 1줄 접기 · 여백 정상화
-const CACHE_NAME = 'rakfit-v1.0.39';
+// build 2026-12-30 · RAKFIT 1.0.40 (락핏) — 최근 7일 칼로리 날짜 막대 탭 → 그날 식단 상세 인라인
+const CACHE_NAME = 'rakfit-v1.0.40';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png', './fonts/WantedSansVariable.woff2', './fonts/BarlowCondensed-600.woff2', './fonts/BarlowCondensed-700.woff2'];
 
 self.addEventListener('install', e => {
