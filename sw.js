@@ -1,5 +1,5 @@
-// build 2026-12-30 · RAKFIT 1.0.40 (락핏) — 최근 7일 칼로리 날짜 막대 탭 → 그날 식단 상세 인라인
-const CACHE_NAME = 'rakfit-v1.0.40';
+// build 2026-12-31 · RAKFIT 1.0.41 (락핏) — 다음 주 세팅 아코디언 제거 · 컨디션 저하 토글 운동 탭 미리보기 HUD 로 이동
+const CACHE_NAME = 'rakfit-v1.0.41';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png', './fonts/WantedSansVariable.woff2', './fonts/BarlowCondensed-600.woff2', './fonts/BarlowCondensed-700.woff2'];
 
 self.addEventListener('install', e => {
