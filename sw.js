@@ -1,5 +1,5 @@
-// build 2026-12-30 · RAKFIT 1.0.37 (락핏) — 유산소 더하기 카드 · 원탭 시작 · 웨이트 기준 주 n회 분리
-const CACHE_NAME = 'rakfit-v1.0.37';
+// build 2026-12-30 · RAKFIT 1.0.38 (락핏) — kcal 잔여 문구 'N kcal 남음' 통일
+const CACHE_NAME = 'rakfit-v1.0.38';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png', './fonts/WantedSansVariable.woff2', './fonts/BarlowCondensed-600.woff2', './fonts/BarlowCondensed-700.woff2'];
 
 self.addEventListener('install', e => {
