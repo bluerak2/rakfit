@@ -1,5 +1,5 @@
-// build 2026-12-30 · RAKFIT 1.0.34 (락핏) — 오늘 탭 「이번 주」 7일 스트립 B안(날짜 원 + 세트 수 · 오늘 volt-text 링)
-const CACHE_NAME = 'rakfit-v1.0.34';
+// build 2026-12-30 · RAKFIT 1.0.35 (락핏) — 위젯 탭 시 '오늘' 탭 열기(open_today · open_train 호환 · 세션 보존)
+const CACHE_NAME = 'rakfit-v1.0.35';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png', './fonts/WantedSansVariable.woff2', './fonts/BarlowCondensed-600.woff2', './fonts/BarlowCondensed-700.woff2'];
 
 self.addEventListener('install', e => {
