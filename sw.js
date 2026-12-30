@@ -1,5 +1,5 @@
-// build 2026-12-30 · RAKFIT 1.0.35 (락핏) — 위젯 탭 시 '오늘' 탭 열기(open_today · open_train 호환 · 세션 보존)
-const CACHE_NAME = 'rakfit-v1.0.35';
+// build 2026-12-30 · RAKFIT 1.0.36 (락핏) — 스텝밀 계단→층수 환산 · 회복 초록 · 오늘 한 화면 · 사진 AI 사용법
+const CACHE_NAME = 'rakfit-v1.0.36';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png', './fonts/WantedSansVariable.woff2', './fonts/BarlowCondensed-600.woff2', './fonts/BarlowCondensed-700.woff2'];
 
 self.addEventListener('install', e => {
