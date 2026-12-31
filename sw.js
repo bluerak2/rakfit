@@ -1,5 +1,5 @@
-// build 2026-12-31 · RAKFIT 1.0.41 (락핏) — 다음 주 세팅 아코디언 제거 · 컨디션 저하 토글 운동 탭 미리보기 HUD 로 이동
-const CACHE_NAME = 'rakfit-v1.0.41';
+// build 2026-12-31 · RAKFIT 1.0.42 (락핏) — UX/UI TOP 5 (하단 여백·44px·7일 평균 오늘 제외·토스트 위치·적정 부위 7/13)
+const CACHE_NAME = 'rakfit-v1.0.42';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png', './fonts/WantedSansVariable.woff2', './fonts/BarlowCondensed-600.woff2', './fonts/BarlowCondensed-700.woff2'];
 
 self.addEventListener('install', e => {
