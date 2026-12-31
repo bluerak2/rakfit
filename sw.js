@@ -1,5 +1,5 @@
-// build 2026-12-31 · RAKFIT 1.0.42 (락핏) — UX/UI TOP 5 (하단 여백·44px·7일 평균 오늘 제외·토스트 위치·적정 부위 7/13)
-const CACHE_NAME = 'rakfit-v1.0.42';
+// build 2026-12-31 · RAKFIT 1.0.43 (락핏) — AI 리포트 식단·허리둘레 + 허리둘레 변화 그래프 + 오늘 탭 타일 여백
+const CACHE_NAME = 'rakfit-v1.0.43';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png', './fonts/WantedSansVariable.woff2', './fonts/BarlowCondensed-600.woff2', './fonts/BarlowCondensed-700.woff2'];
 
 self.addEventListener('install', e => {
