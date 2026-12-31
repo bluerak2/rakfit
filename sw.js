@@ -1,5 +1,5 @@
-// build 2026-12-31 · RAKFIT 1.0.43 (락핏) — AI 리포트 식단·허리둘레 + 허리둘레 변화 그래프 + 오늘 탭 타일 여백
-const CACHE_NAME = 'rakfit-v1.0.43';
+// build 2026-12-31 · RAKFIT 1.0.44 (락핏) — 데드리프트·바벨로우 SFR 검토 반영(목적 구분 · 대체 안내 넛지)
+const CACHE_NAME = 'rakfit-v1.0.44';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png', './fonts/WantedSansVariable.woff2', './fonts/BarlowCondensed-600.woff2', './fonts/BarlowCondensed-700.woff2'];
 
 self.addEventListener('install', e => {
