@@ -1,5 +1,5 @@
-// build 2027-01-02 · RAKFIT 1.0.45 (락핏) — 식사 AI 분석 메모 섭취량 우선(수동 복사·사진 자동 분석 공용 프롬프트 · basis 메모 섭취량/일부/전체)
-const CACHE_NAME = 'rakfit-v1.0.45';
+// build 2027-01-02 · RAKFIT 1.0.46 (락핏) — 식사 사진 AI 분석 503 폴백·재시도 개선(모델 5종 체인 · 5xx 백오프 재시도 · 모델별 진단 요약)
+const CACHE_NAME = 'rakfit-v1.0.46';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png', './fonts/WantedSansVariable.woff2', './fonts/BarlowCondensed-600.woff2', './fonts/BarlowCondensed-700.woff2'];
 
 self.addEventListener('install', e => {
